@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#214e3a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <title>RecipeBox</title>
+  <path d="M6 24 4 10Q4 6 8 6h45q4 0 4 4l-1 8M10 30V17q0-3 3-3h14l4 5h21q3 0 3 3v8"/>
+  <path d="M17 30v-6h24l4-4M5 30h54l-3 24q0 4-4 4H12q-4 0-4-4Z"/>
+  <path d="M32 51V40q0-5 7-5 0 7-7 7m0 5q-8 0-9-8 8 0 9 8m0 3q8 0 9-7-8 0-9 7"/>
+</svg>
