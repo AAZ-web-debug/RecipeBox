@@ -1,0 +1,183 @@
+/* =========================================
+   RecipeBox — Footer
+   ========================================= */
+
+.site-footer {
+  width: 100%;
+
+  margin-top: auto;
+}
+
+/* -----------------------------------------
+   Footer layout
+   ----------------------------------------- */
+
+.site-footer__content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: var(--space-6);
+
+  padding-block: var(--space-8);
+
+  border-top: 1px solid var(--color-divider);
+
+  transition:
+    border-color var(--duration-normal)
+      var(--ease-standard);
+}
+
+/* -----------------------------------------
+   Brand identity
+   ----------------------------------------- */
+
+.site-footer__identity {
+  display: flex;
+  align-items: center;
+
+  gap: var(--space-6);
+}
+
+.site-footer__brand {
+  display: inline-flex;
+  align-items: center;
+
+  gap: var(--space-2);
+
+  color: var(--color-heading);
+}
+
+.site-footer__logo {
+  display: block;
+  flex-shrink: 0;
+
+  width: 1.875rem;
+  aspect-ratio: 1;
+
+  background-color: currentColor;
+
+  -webkit-mask:
+    url('/recipebox.svg') center / contain no-repeat;
+
+  mask:
+    url('/recipebox.svg') center / contain no-repeat;
+}
+
+.site-footer__name {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: var(--font-weight-semibold);
+
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+/* -----------------------------------------
+   Copyright
+   ----------------------------------------- */
+
+.site-footer__copyright {
+  color: var(--color-text-muted);
+
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: var(--font-weight-regular);
+  line-height: 1.5;
+}
+
+/* -----------------------------------------
+   Back to top
+   ----------------------------------------- */
+
+.site-footer__back-to-top {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--space-2);
+
+  min-height: 2.75rem;
+
+  color: var(--color-primary);
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+
+  border-radius: var(--radius-xs);
+
+  white-space: nowrap;
+
+  transition:
+    color var(--duration-normal)
+      var(--ease-standard);
+}
+
+.site-footer__back-to-top svg {
+  transition:
+    transform var(--duration-normal)
+      var(--ease-out);
+}
+
+/* -----------------------------------------
+   Hover interactions
+   ----------------------------------------- */
+
+@media (hover: hover) and (pointer: fine) {
+  .site-footer__back-to-top:hover {
+    color: var(--color-primary-hover);
+  }
+
+  .site-footer__back-to-top:hover svg {
+    transform: translateY(-3px);
+  }
+}
+
+/* -----------------------------------------
+   Mobile
+   ----------------------------------------- */
+
+@media (max-width: 43.75rem) {
+  .site-footer__content {
+    gap: var(--space-4);
+
+    padding-block: var(--space-6);
+  }
+
+  .site-footer__identity {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: var(--space-2);
+  }
+
+  .site-footer__logo {
+    width: 1.625rem;
+  }
+
+  .site-footer__name {
+    font-size: 1.25rem;
+  }
+
+  .site-footer__copyright {
+    font-size: var(--font-size-xs);
+  }
+
+  .site-footer__back-to-top {
+    gap: var(--space-1);
+
+    font-size: 0.8125rem;
+  }
+}
+
+/* -----------------------------------------
+   Compact mobile screens
+   ----------------------------------------- */
+
+@media (max-width: 23.75rem) {
+  .site-footer__content {
+    flex-wrap: wrap;
+
+    gap: var(--space-3);
+  }
+}

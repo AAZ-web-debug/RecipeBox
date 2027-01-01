@@ -1,5 +1,6 @@
 import Header from './components/Header/Header'
 import RecipeCard from './components/RecipeCard/RecipeCard'
+import Footer from './components/Footer/Footer'
 
 import { recipes } from './data/recipes'
 
@@ -58,6 +59,8 @@ function App() {
           </section>
         </div>
       </main>
+
+      <Footer />
     </div>
   )
 }
