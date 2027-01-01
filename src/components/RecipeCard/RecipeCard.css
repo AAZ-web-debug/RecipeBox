@@ -10,24 +10,6 @@
 }
 
 /* -----------------------------------------
-   Shared row alignment
-   ----------------------------------------- */
-
-@supports (grid-template-rows: subgrid) {
-  @media (min-width: 37.5rem) {
-    .recipe-card {
-      display: grid;
-      grid-row: span 4;
-      grid-template-rows: subgrid;
-
-      row-gap: 0;
-
-      align-items: start;
-    }
-  }
-}
-
-/* -----------------------------------------
    Food photography
    ----------------------------------------- */
 
@@ -94,6 +76,7 @@
   font-family: var(--font-body);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
+
   line-height: 1.5;
 }
 
@@ -193,7 +176,7 @@
   color: var(--color-heading);
 
   font-family: var(--font-display);
-  font-size: var(--font-size-card);
+  font-size: 1.4375rem;
   font-weight: var(--font-weight-medium);
 
   line-height: 1.25;
@@ -232,16 +215,20 @@
 }
 
 /* -----------------------------------------
-   Responsive adjustments
+   Tablet and desktop
    ----------------------------------------- */
 
-@media (max-width: 37.4375rem) {
+@media (min-width: 600px) {
   .recipe-card__title {
-    font-size: 1.4375rem;
+    font-size: var(--font-size-card);
   }
 }
 
-@media (max-width: 23.75rem) {
+/* -----------------------------------------
+   Compact mobile screens
+   ----------------------------------------- */
+
+@media (max-width: 380px) {
   .recipe-card__metadata {
     column-gap: var(--space-2);
     font-size: 0.8125rem;
