@@ -1,0 +1,407 @@
+/* =========================================
+   RecipeBox — Header
+   ========================================= */
+
+.site-header {
+  width: 100%;
+}
+
+/* -----------------------------------------
+   Navigation bar
+   ----------------------------------------- */
+
+.site-header__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+
+  min-height: clamp(5rem, 7vw, 6.25rem);
+
+  border-bottom: 1px solid var(--color-divider);
+
+  transition:
+    border-color var(--duration-normal)
+      var(--ease-standard);
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* -----------------------------------------
+   Brand identity
+   ----------------------------------------- */
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+
+  width: fit-content;
+
+  color: var(--color-heading);
+  text-decoration: none;
+
+  border-radius: var(--radius-xs);
+
+  transition:
+    color var(--duration-normal)
+      var(--ease-standard);
+}
+
+.brand__logo {
+  display: block;
+  flex-shrink: 0;
+
+  width: clamp(2.5rem, 3.5vw, 3.25rem);
+  aspect-ratio: 1;
+
+  background-color: currentColor;
+
+  -webkit-mask:
+    url('/recipebox.svg') center / contain no-repeat;
+
+  mask:
+    url('/recipebox.svg') center / contain no-repeat;
+}
+
+.brand__name {
+  font-family: var(--font-display);
+  font-size: var(--font-size-logo);
+  font-weight: 600;
+  line-height: 1;
+
+  letter-spacing: -0.045em;
+}
+
+/* -----------------------------------------
+   Theme toggle
+   ----------------------------------------- */
+
+.theme-toggle {
+  position: relative;
+
+  display: inline-grid;
+  place-items: center;
+
+  width: 2.875rem;
+  height: 2.875rem;
+
+  color: var(--color-heading);
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+
+  transition:
+    color var(--duration-normal)
+      var(--ease-standard),
+    background-color var(--duration-normal)
+      var(--ease-standard),
+    border-color var(--duration-normal)
+      var(--ease-standard),
+    transform var(--duration-fast)
+      var(--ease-standard);
+}
+
+.theme-toggle__icons {
+  position: relative;
+
+  display: block;
+
+  width: 1.4375rem;
+  height: 1.4375rem;
+}
+
+.theme-toggle__icon {
+  position: absolute;
+  inset: 0;
+
+  transition:
+    opacity var(--duration-normal)
+      var(--ease-standard),
+    transform var(--duration-slow)
+      var(--ease-out);
+}
+
+.theme-toggle__moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.theme-toggle__sun {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.6);
+}
+
+:root[data-theme='dark'] .theme-toggle__moon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.6);
+}
+
+:root[data-theme='dark'] .theme-toggle__sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.theme-toggle:active {
+  transform: scale(0.93);
+}
+
+/* -----------------------------------------
+   Editorial hero
+   ----------------------------------------- */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  align-items: center;
+
+  min-height: clamp(17rem, 24vw, 23rem);
+
+  overflow: hidden;
+
+  border-bottom: 1px solid var(--color-divider);
+
+  transition:
+    border-color var(--duration-normal)
+      var(--ease-standard);
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+
+  overflow: hidden;
+
+  background-color: var(--color-image-placeholder);
+}
+
+.hero__image {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center center;
+}
+
+.hero::before {
+  content: '';
+
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    var(--color-background) 0%,
+    var(--color-background) 12%,
+    rgb(250 249 246 / 94%) 26%,
+    rgb(250 249 246 / 72%) 38%,
+    rgb(250 249 246 / 22%) 52%,
+    transparent 65%
+  );
+}
+
+/* -----------------------------------------
+   Editorial typography
+   ----------------------------------------- */
+
+.hero__content {
+  position: relative;
+
+  width: 100%;
+
+  padding-block: var(--space-12);
+}
+
+.hero__title {
+  width: fit-content;
+
+  color: var(--color-heading);
+
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.15vw, 4rem);
+  font-weight: 400;
+
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+
+  transition:
+    color var(--duration-normal)
+      var(--ease-standard);
+}
+
+.hero__title span,
+.hero__title em {
+  display: block;
+}
+
+.hero__title em {
+  margin-top: var(--space-1);
+
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* -----------------------------------------
+   Dark theme
+   ----------------------------------------- */
+
+:root[data-theme='dark'] .hero::before {
+  background: linear-gradient(
+    90deg,
+    var(--color-background) 0%,
+    var(--color-background) 14%,
+    rgb(21 27 24 / 96%) 28%,
+    rgb(21 27 24 / 82%) 40%,
+    rgb(21 27 24 / 36%) 55%,
+    rgb(21 27 24 / 10%) 72%,
+    transparent 100%
+  );
+}
+
+:root[data-theme='dark'] .hero__image {
+  filter: brightness(0.78) saturate(0.85);
+}
+
+/* -----------------------------------------
+   Hover interactions
+   ----------------------------------------- */
+
+@media (hover: hover) and (pointer: fine) {
+  .brand:hover {
+    color: var(--color-primary);
+  }
+
+  .theme-toggle:hover {
+    color: var(--color-primary);
+
+    background-color: var(--color-primary-subtle);
+    border-color: var(--color-border);
+  }
+}
+
+/* -----------------------------------------
+   Tablet
+   ----------------------------------------- */
+
+@media (max-width: 64rem) {
+  .hero {
+    min-height: clamp(15rem, 28vw, 18rem);
+  }
+
+  .hero__title {
+    font-size: clamp(2.125rem, 4.5vw, 3rem);
+  }
+
+  .hero::before {
+    background: linear-gradient(
+      90deg,
+      var(--color-background) 0%,
+      rgb(250 249 246 / 96%) 25%,
+      rgb(250 249 246 / 82%) 40%,
+      rgb(250 249 246 / 35%) 58%,
+      transparent 80%
+    );
+  }
+}
+
+/* -----------------------------------------
+   Mobile
+   ----------------------------------------- */
+
+@media (max-width: 43.75rem) {
+  .site-header__bar {
+    min-height: 4.5rem;
+    gap: var(--space-3);
+  }
+
+  .brand {
+    gap: var(--space-2);
+  }
+
+  .brand__logo {
+    width: 2.25rem;
+  }
+
+  .brand__name {
+    font-size: 1.75rem;
+  }
+
+  .theme-toggle {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
+
+    min-height: 0;
+
+    padding-bottom: var(--space-6);
+  }
+
+  .hero__content {
+    order: 1;
+
+    padding-block: var(--space-8);
+  }
+
+  .hero__title {
+    font-size: clamp(1.875rem, 8.3vw, 3rem);
+    line-height: 1.15;
+    letter-spacing: -0.045em;
+  }
+
+  .hero__media {
+    position: relative;
+    inset: auto;
+    z-index: auto;
+
+    order: 2;
+
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    border-radius: var(--radius-lg);
+  }
+
+  .hero__image {
+    object-position: 90% center;
+  }
+
+  .hero::before {
+    display: none;
+  }
+
+  :root[data-theme='dark'] .hero__image {
+    filter: brightness(0.85) saturate(0.9);
+  }
+}
+
+/* -----------------------------------------
+   Compact mobile screens
+   ----------------------------------------- */
+
+@media (max-width: 23.75rem) {
+  .brand__name {
+    font-size: 1.625rem;
+  }
+
+  .brand__logo {
+    width: 2rem;
+  }
+
+  .hero__title {
+    font-size: clamp(1.625rem, 8vw, 1.875rem);
+  }
+}
