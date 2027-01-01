@@ -10,6 +10,143 @@
   min-height: 100dvh;
 }
 
-.app > main {
+.main-content {
   flex: 1;
+}
+
+/* -----------------------------------------
+   Recipe collection
+   ----------------------------------------- */
+
+.recipe-collection {
+  padding-top: clamp(2rem, 3vw, 3rem);
+  padding-bottom: var(--section-spacing);
+}
+
+.recipe-collection__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+
+  gap: var(--space-4);
+
+  margin-bottom: clamp(1.5rem, 2.5vw, 2.25rem);
+}
+
+.recipe-collection__title {
+  color: var(--color-heading);
+
+  font-family: var(--font-display);
+  font-size: var(--font-size-section);
+  font-weight: var(--font-weight-medium);
+
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+
+.recipe-collection__count {
+  flex-shrink: 0;
+
+  color: var(--color-text-secondary);
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  font-variant-numeric: tabular-nums;
+
+  white-space: nowrap;
+}
+
+/* -----------------------------------------
+   Recipe grid
+   ----------------------------------------- */
+
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  align-items: start;
+
+  column-gap: var(--grid-column-gap);
+  row-gap: var(--grid-row-gap);
+}
+
+/* -----------------------------------------
+   Empty collection
+   ----------------------------------------- */
+
+.recipe-collection__empty {
+  padding: var(--space-16) var(--space-4);
+
+  color: var(--color-text-secondary);
+
+  font-family: var(--font-body);
+  font-size: var(--font-size-md);
+
+  text-align: center;
+
+  border-top: 1px solid var(--color-divider);
+  border-bottom: 1px solid var(--color-divider);
+}
+
+/* -----------------------------------------
+   Laptop — three columns
+   ----------------------------------------- */
+
+@media (max-width: 74.9375rem) {
+  .recipe-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* -----------------------------------------
+   Tablet — two columns
+   ----------------------------------------- */
+
+@media (max-width: 56.1875rem) {
+  .recipe-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* -----------------------------------------
+   Mobile — one column
+   ----------------------------------------- */
+
+@media (max-width: 37.4375rem) {
+  .recipe-collection {
+    padding-top: var(--space-7);
+  }
+
+  .recipe-collection__header {
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+  }
+
+  .recipe-collection__title {
+    font-size: clamp(1.5rem, 6.5vw, 1.875rem);
+  }
+
+  .recipe-collection__count {
+    font-size: 0.8125rem;
+  }
+
+  .recipe-grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-10);
+  }
+}
+
+/* -----------------------------------------
+   Compact mobile screens
+   ----------------------------------------- */
+
+@media (max-width: 23.75rem) {
+  .recipe-collection__header {
+    flex-wrap: wrap;
+    row-gap: var(--space-1);
+  }
+
+  .recipe-collection__title {
+    font-size: 1.4375rem;
+  }
 }
