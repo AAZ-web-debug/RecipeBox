@@ -61,38 +61,38 @@ function RecipeCard({
         )}
       </div>
 
-      <div className="recipe-card__content">
-        <div className="recipe-card__metadata">
-          <span className="recipe-card__category">
-            {category}
+      <div className="recipe-card__metadata">
+        <span className="recipe-card__category">
+          {category}
+        </span>
+
+        {hasCookingTime && (
+          <span className="recipe-card__time">
+            <Clock3
+              size={15}
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
+
+            <span>{time} min</span>
           </span>
+        )}
 
-          {hasCookingTime && (
-            <span className="recipe-card__time">
-              <Clock3
-                size={15}
-                strokeWidth={1.8}
-                aria-hidden="true"
-              />
-
-              <span>{time} min</span>
-            </span>
-          )}
-
-          {hasDietaryInformation && (
+        {hasDietaryInformation && (
+          <span
+            className={`recipe-card__diet ${dietaryClass}`}
+          >
             <span
-              className={`recipe-card__diet ${dietaryClass}`}
-            >
-              <span
-                className="recipe-card__diet-symbol"
-                aria-hidden="true"
-              />
+              className="recipe-card__diet-symbol"
+              aria-hidden="true"
+            />
 
-              <span>{dietaryLabel}</span>
-            </span>
-          )}
-        </div>
+            <span>{dietaryLabel}</span>
+          </span>
+        )}
+      </div>
 
+      <div className="recipe-card__heading">
         <h3
           className="recipe-card__title"
           id={titleId}
@@ -105,12 +105,12 @@ function RecipeCard({
             {timeNote}
           </p>
         )}
-
-        <IngredientList
-          ingredients={ingredients}
-          recipeName={name}
-        />
       </div>
+
+      <IngredientList
+        ingredients={ingredients}
+        recipeName={name}
+      />
     </article>
   )
 }
