@@ -1,3 +1,333 @@
+/* =========================================
+   RecipeBox — Design System
+   ========================================= */
+
+/* -----------------------------------------
+   01. Light theme
+   ----------------------------------------- */
+
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  /* Backgrounds */
+
+  --color-background: #faf9f6;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f2f1ec;
+  --color-surface-hover: #eeeee8;
+
+  /* Brand */
+
+  --color-primary: #214e3a;
+  --color-primary-hover: #16372a;
+  --color-primary-subtle: #e8efe9;
+  --color-on-primary: #ffffff;
+
+  /* Accent */
+
+  --color-accent: #b94f35;
+  --color-accent-hover: #9e3e28;
+  --color-accent-subtle: #faede7;
+
+  /* Typography */
+
+  --color-heading: #1b3527;
+  --color-text: #202820;
+  --color-text-secondary: #565f58;
+  --color-text-muted: #697169;
+
+  /* Borders */
+
+  --color-border: #e4e5de;
+  --color-border-strong: #cdd3ca;
+  --color-divider: #d9ddd5;
+
+  /* Dietary indicators */
+
+  --color-veg: #287747;
+  --color-veg-background: #e9f3ea;
+
+  --color-non-veg: #ad4235;
+  --color-non-veg-background: #fbece7;
+
+  /* Functional colours */
+
+  --color-success: #287747;
+  --color-error: #ac352b;
+  --color-warning: #925c0e;
+  --color-focus: #367653;
+  --color-favourite: #b94f35;
+
+  /* Selection */
+
+  --color-selection-background: #dce9de;
+  --color-selection-text: #16372a;
+
+  /* Image placeholders */
+
+  --color-image-placeholder: #ecebe5;
+
+  /* Shadows */
+
+  --shadow-sm:
+    0 1px 2px rgb(27 53 39 / 4%);
+
+  --shadow-md:
+    0 4px 12px rgb(27 53 39 / 6%),
+    0 1px 3px rgb(27 53 39 / 4%);
+
+  --shadow-lg:
+    0 12px 32px rgb(27 53 39 / 9%),
+    0 4px 10px rgb(27 53 39 / 4%);
+
+  --shadow-overlay:
+    0 20px 60px rgb(27 53 39 / 14%);
+}
+
+/* -----------------------------------------
+   02. Dark theme
+   ----------------------------------------- */
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Backgrounds */
+
+  --color-background: #151b18;
+  --color-surface: #1c2520;
+  --color-surface-muted: #222d27;
+  --color-surface-hover: #29352e;
+
+  /* Brand */
+
+  --color-primary: #a8cfb2;
+  --color-primary-hover: #c1dfc8;
+  --color-primary-subtle: #263c30;
+  --color-on-primary: #14261a;
+
+  /* Accent */
+
+  --color-accent: #e89b7e;
+  --color-accent-hover: #f1b39b;
+  --color-accent-subtle: #402a22;
+
+  /* Typography */
+
+  --color-heading: #f1f1e8;
+  --color-text: #e6e9e3;
+  --color-text-secondary: #b7c1b9;
+  --color-text-muted: #9eaaa1;
+
+  /* Borders */
+
+  --color-border: #303d34;
+  --color-border-strong: #425248;
+  --color-divider: #354239;
+
+  /* Dietary indicators */
+
+  --color-veg: #9bd5a9;
+  --color-veg-background: #213c2c;
+
+  --color-non-veg: #f0a291;
+  --color-non-veg-background: #412924;
+
+  /* Functional colours */
+
+  --color-success: #9bd5a9;
+  --color-error: #f2a498;
+  --color-warning: #eac184;
+  --color-focus: #a8cfb2;
+  --color-favourite: #ed987e;
+
+  /* Selection */
+
+  --color-selection-background: #385a44;
+  --color-selection-text: #f1f1e8;
+
+  /* Image placeholders */
+
+  --color-image-placeholder: #28332c;
+
+  /* Shadows */
+
+  --shadow-sm:
+    0 1px 3px rgb(0 0 0 / 12%);
+
+  --shadow-md:
+    0 4px 12px rgb(0 0 0 / 16%);
+
+  --shadow-lg:
+    0 12px 32px rgb(0 0 0 / 22%);
+
+  --shadow-overlay:
+    0 20px 60px rgb(0 0 0 / 32%);
+}
+
+/* -----------------------------------------
+   03. Typography
+   ----------------------------------------- */
+
+:root {
+  --font-display:
+    'Fraunces Variable',
+    Georgia,
+    'Times New Roman',
+    serif;
+
+  --font-body:
+    'DM Sans Variable',
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-md: 1.125rem;
+  --font-size-lg: 1.25rem;
+
+  --font-size-card: clamp(
+    1.25rem,
+    1.08rem + 0.4vw,
+    1.5rem
+  );
+
+  --font-size-section: clamp(
+    1.75rem,
+    1.35rem + 1.1vw,
+    2.5rem
+  );
+
+  --font-size-hero: clamp(
+    2.375rem,
+    1.4rem + 3vw,
+    4.25rem
+  );
+
+  --font-size-logo: clamp(
+    1.75rem,
+    1.45rem + 0.7vw,
+    2.25rem
+  );
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.12;
+  --line-height-heading: 1.25;
+  --line-height-body: 1.6;
+  --line-height-relaxed: 1.75;
+
+  --letter-spacing-display: -0.035em;
+  --letter-spacing-heading: -0.025em;
+  --letter-spacing-body: -0.01em;
+  --letter-spacing-label: 0.08em;
+}
+
+/* -----------------------------------------
+   04. Spacing system
+   ----------------------------------------- */
+
+:root {
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 1.75rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-14: 3.5rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-28: 7rem;
+  --space-32: 8rem;
+}
+
+/* -----------------------------------------
+   05. Layout
+   ----------------------------------------- */
+
+:root {
+  --container-width: 90rem;
+  --container-narrow: 48rem;
+
+  --page-gutter: clamp(
+    1.25rem,
+    5vw,
+    5rem
+  );
+
+  --section-spacing: clamp(
+    2.5rem,
+    5vw,
+    5rem
+  );
+
+  --grid-column-gap: clamp(
+    1.25rem,
+    2vw,
+    2rem
+  );
+
+  --grid-row-gap: clamp(
+    2.5rem,
+    4vw,
+    4rem
+  );
+}
+
+/* -----------------------------------------
+   06. Border radius
+   ----------------------------------------- */
+
+:root {
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+}
+
+/* -----------------------------------------
+   07. Motion
+   ----------------------------------------- */
+
+:root {
+  --duration-fast: 150ms;
+  --duration-normal: 240ms;
+  --duration-slow: 400ms;
+  --duration-image: 550ms;
+
+  --ease-standard: cubic-bezier(
+    0.2,
+    0,
+    0.2,
+    1
+  );
+
+  --ease-out: cubic-bezier(
+    0.22,
+    1,
+    0.36,
+    1
+  );
+}
+
+/* -----------------------------------------
+   08. Global reset
+   ----------------------------------------- */
+
 *,
 *::before,
 *::after {
@@ -5,17 +335,45 @@
 }
 
 html {
+  min-height: 100%;
   font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
-  min-width: 320px;
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
-  background-color: #ffffff;
-  color: #171717;
+
+  background-color: var(--color-background);
+  color: var(--color-text);
+
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
+  letter-spacing: var(--letter-spacing-body);
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  transition:
+    background-color var(--duration-normal)
+      var(--ease-standard),
+    color var(--duration-normal)
+      var(--ease-standard);
 }
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+  isolation: isolate;
+}
+
+/* -----------------------------------------
+   09. Text elements
+   ----------------------------------------- */
 
 h1,
 h2,
@@ -23,28 +381,181 @@ h3,
 h4,
 h5,
 h6,
-p {
+p,
+figure,
+blockquote,
+ul,
+ol,
+dl,
+dd {
   margin: 0;
 }
 
-img {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--color-heading);
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-heading);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--font-size-hero);
+}
+
+h2 {
+  font-size: var(--font-size-section);
+}
+
+h3 {
+  font-size: var(--font-size-card);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+strong,
+b {
+  font-weight: var(--font-weight-semibold);
+}
+
+::selection {
+  background-color: var(--color-selection-background);
+  color: var(--color-selection-text);
+}
+
+/* -----------------------------------------
+   10. Media elements
+   ----------------------------------------- */
+
+img,
+picture,
+video,
+canvas {
   display: block;
   max-width: 100%;
+}
+
+img,
+video {
   height: auto;
 }
+
+svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* -----------------------------------------
+   11. Form controls
+   ----------------------------------------- */
 
 button,
 input,
 select,
 textarea {
+  margin: 0;
+  color: inherit;
   font: inherit;
+  letter-spacing: inherit;
 }
 
 button {
+  border: 0;
+  padding: 0;
+  background: none;
   cursor: pointer;
 }
 
-#root {
-  min-height: 100vh;
-  min-height: 100dvh;
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+input,
+textarea,
+select {
+  accent-color: var(--color-primary);
+}
+
+textarea {
+  resize: vertical;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* -----------------------------------------
+   12. Accessibility
+   ----------------------------------------- */
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+  border: 0;
+}
+
+/* -----------------------------------------
+   13. Reusable layout utilities
+   ----------------------------------------- */
+
+.container {
+  width: min(
+    var(--container-width),
+    100% - (var(--page-gutter) * 2)
+  );
+
+  margin-inline: auto;
+}
+
+.container-narrow {
+  width: min(
+    var(--container-narrow),
+    100% - (var(--page-gutter) * 2)
+  );
+
+  margin-inline: auto;
+}
+
+/* -----------------------------------------
+   14. Reduced motion
+   ----------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -10,10 +10,32 @@
 
     <meta
       name="description"
-      content="Discover delicious recipes, explore ingredients and plan your weekly meals with RecipeBox."
+      content="Discover delicious recipes, save your favourites and plan your weekly meals with RecipeBox."
     />
 
-    <title>RecipeBox | Recipe Finder & Meal Planner</title>
+    <meta name="theme-color" content="#FAF9F6" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <title>RecipeBox — Recipe Finder & Meal Planner</title>
+
+    <script>
+      try {
+        const savedTheme = localStorage.getItem('recipebox-theme')
+        const theme = savedTheme === 'dark' ? 'dark' : 'light'
+
+        document.documentElement.dataset.theme = theme
+
+        document
+          .querySelector('meta[name="theme-color"]')
+          .setAttribute(
+            'content',
+            theme === 'dark' ? '#151B18' : '#FAF9F6',
+          )
+      } catch {
+        document.documentElement.dataset.theme = 'light'
+      }
+    </script>
   </head>
 
   <body>
